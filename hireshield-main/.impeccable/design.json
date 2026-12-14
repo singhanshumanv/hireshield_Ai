@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T23:02:00+05:30",
+  "title": "Design System: HireShield AI (Olive Liquid Glass)",
+  "extensions": {
+    "colorMeta": {
+      "deep-moss-glass": {
+        "role": "primary",
+        "displayName": "Deep Moss Glass",
+        "canonical": "rgba(69, 77, 53, 0.90)",
+        "tonalRamp": ["#202418", "#313724", "#454D35", "#586243", "#68734F", "#889370", "#B5BEA1", "#E2E6D8"]
+      },
+      "parchment-glass": {
+        "role": "neutral",
+        "displayName": "Warm Parchment Glass",
+        "canonical": "rgba(248, 248, 243, 0.66)",
+        "tonalRamp": ["#292C25", "#414638", "#5A5E50", "#767A6C", "#9A9E90", "#C4C8B8", "#ECEDE5", "#F8F8F3"]
+      },
+      "charcoal-umber": {
+        "role": "neutral",
+        "displayName": "Charcoal Umber",
+        "canonical": "#292C25",
+        "tonalRamp": ["#171915", "#292C25", "#383D30", "#3A3E32", "#6E7364", "#94988B", "#C4C8B8", "#F5F5F0"]
+      },
+      "canvas-base": {
+        "role": "neutral",
+        "displayName": "Canvas Plum Base",
+        "canonical": "#2B2830",
+        "tonalRamp": ["#1A171E", "#201A28", "#2B2830", "#3F384A", "#554A66", "#746A85", "#9B93A8", "#C8C3D1"]
+      },
+      "verified-sage-ink": {
+        "role": "semantic",
+        "displayName": "Verified Sage",
+        "canonical": "#2D5632",
+        "tonalRamp": ["#172E1A", "#2D5632", "#3F6544", "#537A58", "#6F9674", "#94B598", "#C4D8C7", "#E8F3EA"]
+      },
+      "caution-ochre-ink": {
+        "role": "semantic",
+        "displayName": "Caution Ochre",
+        "canonical": "#734F10",
+        "tonalRamp": ["#2E1F05", "#4E350A", "#734F10", "#87621B", "#B58A3A", "#CCA661", "#E5D4AC", "#FAF2DE"]
+      },
+      "alert-terracotta-ink": {
+        "role": "semantic",
+        "displayName": "Alert Terracotta",
+        "canonical": "#8C332D",
+        "tonalRamp": ["#2F1210", "#541E1A", "#702823", "#8C332D", "#A14640", "#C57772", "#E3BEB9", "#F9E8E6"]
+      },
+      "critical-garnet": {
+        "role": "semantic",
+        "displayName": "Critical Garnet",
+        "canonical": "#6E221E",
+        "tonalRamp": ["#260D0B", "#451513", "#6E221E", "#7D2E29", "#9D4D48", "#BD7974", "#D9A7A3", "#F5DCDA"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Score", "purpose": "Tabular numeric 0-100 risk score readout." },
+      "headline": { "displayName": "Report Headline", "purpose": "Top-level report masthead title." },
+      "title": { "displayName": "Section Title", "purpose": "Popup and report section headings." },
+      "body": { "displayName": "Body", "purpose": "Findings, explanations, recommendations, and control labels." },
+      "label": { "displayName": "Label", "purpose": "Metadata keys and glass status pills (11px minimum floor)." },
+      "mono": { "displayName": "Forensic Monospace", "purpose": "Hostnames, URLs, and quoted webpage evidence." }
+    },
+    "shadows": [
+      { "name": "shadow-sm", "value": "inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 2px 8px rgba(20, 22, 18, 0.10)", "purpose": "Secondary glass buttons and active segmented tab." },
+      { "name": "shadow-md", "value": "inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(41, 44, 37, 0.08), 0 12px 32px rgba(20, 22, 18, 0.20), 0 2px 6px rgba(20, 22, 18, 0.08)", "purpose": "Primary floating Warm Parchment glass sheets." }
+    ],
+    "motion": [
+      { "name": "transition-fast", "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Restrained Liquid Glass state and hover transitions." },
+      { "name": "meter-fill-ease", "value": "250ms ease-out", "purpose": "Risk meter fill width transition." }
+    ],
+    "breakpoints": [
+      { "name": "popup-shell", "value": "420px" },
+      { "name": "report-stack", "value": "840px" },
+      { "name": "report-max", "value": "1040px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Deep Moss Glass Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action button preserving Sentinel Olive / Deep Moss identity in translucent glass.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Scan Current Page</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 10px; font-family: var(--font-sans, sans-serif); font-size: 13px; font-weight: 600; cursor: pointer; background-color: rgba(69, 77, 53, 0.90); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(10px) saturate(145%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(20, 22, 18, 0.18); }"
+    },
+    {
+      "name": "Secondary Glass Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Frosted glass secondary button for Re-scan and Export JSON.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\" type=\"button\">Export JSON</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 10px; font-family: var(--font-sans, sans-serif); font-size: 13px; font-weight: 600; cursor: pointer; background-color: rgba(248, 248, 243, 0.80); color: #292C25; border: 1px solid rgba(69, 77, 53, 0.34); backdrop-filter: blur(10px) saturate(145%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 2px 8px rgba(20, 22, 18, 0.10); }"
+    },
+    {
+      "name": "Semantic Glass Pills",
+      "kind": "chip",
+      "refersTo": "badge-risk-high",
+      "description": "Translucent tinted semantic pills preserving accessible contrast over olive/parchment glass.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-badge-low\">Low Risk</span><span class=\"ds-badge ds-badge-mod\">Moderate</span><span class=\"ds-badge ds-badge-high\">HIGH</span><span class=\"ds-badge ds-badge-crit\">CRITICAL</span></div>",
+      "css": ".ds-badge-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 9999px; font-family: var(--font-sans, sans-serif); font-size: 11px; font-weight: 600; border: 1px solid transparent; } .ds-badge-low { background-color: rgba(232, 243, 234, 0.84); color: #2D5632; border-color: rgba(83, 122, 88, 0.42); } .ds-badge-mod { background-color: rgba(250, 242, 222, 0.86); color: #734F10; border-color: rgba(181, 138, 58, 0.46); } .ds-badge-high { background-color: rgba(249, 232, 230, 0.86); color: #8C332D; border-color: rgba(169, 79, 73, 0.46); } .ds-badge-crit { background-color: rgba(245, 220, 218, 0.88); color: #6E221E; border-color: rgba(125, 46, 41, 0.50); }"
+    },
+    {
+      "name": "Floating Olive-Glass Sheet",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Primary translucent Warm Parchment glass sheet with hairline internal divisions.",
+      "html": "<section class=\"ds-sheet\"><h2 class=\"ds-title\">Recruitment Red Flags</h2><p class=\"ds-body\">Translucent glass surfaces group meaningful hierarchy without nested card clutter.</p></section>",
+      "css": ".ds-sheet { background-color: rgba(248, 248, 243, 0.66); backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255, 255, 255, 0.72); border-radius: 18px; padding: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(41, 44, 37, 0.08), 0 12px 32px rgba(20, 22, 18, 0.20); font-family: var(--font-sans, sans-serif); color: #292C25; } .ds-title { margin: 0 0 8px; font-size: 16px; font-weight: 700; } .ds-body { margin: 0; font-size: 13px; color: #383D30; line-height: 1.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Examiner — Olive Liquid Glass",
+    "overview": "HireShield AI is an evidence-led recruitment-risk investigation instrument built for students and early-career job seekers. It evolves the extension's Warm Parchment and Sentinel Olive identity into a refined, translucent Apple-inspired Liquid Glass interface grounded in the user's plum-and-chartreuse artwork.",
+    "keyCharacteristics": [
+      "Preserved olive semantic identity (#68734F, #454D35, #F5F5F0, #ECEDE5, #292C25) translated into translucent frosted glass",
+      "Explicit 420px Chrome popup width with clean single-pane hierarchy",
+      "Distinct compositions for the two surfaces: a 7-step rapid triage popup vs. an 8-step investigative dossier report",
+      "Flat hairline divisions inside floating glass sheets (zero nested card-inside-card boxes)"
+    ],
+    "rules": [
+      {
+        "name": "The Olive Glass Continuity Rule",
+        "body": "Preserve Sentinel Olive, Deep Moss, Warm Parchment, and Charcoal Umber across every interactive control and glass surface; derive translucency from warm parchment frost rather than purple AI dark-mode themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Nested-Boxes Rule",
+        "body": "Use floating glass surfaces only at top-level structural boundaries; separate content inside a glass sheet with 1px hairlines (rgba(41, 44, 37, 0.12)), spacing, and typography rather than nested cards.",
+        "section": "colors"
+      },
+      {
+        "name": "The Forensic Monospace Rule",
+        "body": "Render hostnames, URLs, and quoted webpage evidence in --font-mono so users inspect lookalike domains and extracted strings character by character.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep html, body explicitly 420px wide in popup.css so Chrome opens the popup cleanly.",
+      "Do separate content inside floating glass sheets with 1px hairlines and spacing rather than nested boxes.",
+      "Do keep Website Authenticity clues visually distinct (Stone Glass + Amber/Neutral pills + top limitations banner) from recruitment fraud findings."
+    ],
+    "donts": [
+      "Don't replace the Sentinel Olive semantic system with purple-blue AI gradients or neon accents.",
+      "Don't invent testimonials, fake accuracy stats, heading icons, or Section N eyebrow kickers.",
+      "Don't drop text below 11px or let background regions compromise WCAG AA contrast."
+    ]
+  }
+}

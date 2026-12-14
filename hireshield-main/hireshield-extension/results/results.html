@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HireShield AI — Recruitment Investigation Dossier</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="results.css">
+</head>
+<body>
+  <div class="report-shell">
+    <!-- Floating Masthead -->
+    <header class="glass-sheet report-header">
+      <div class="header-left">
+        <div class="brand-lockup">
+          <div class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L4 6v5.7c0 5.05 3.41 9.77 8 10.9 4.59-1.13 8-5.85 8-10.9V6l-8-3.5z" fill="#68734F" stroke="#454D35" stroke-width="1.4"/>
+              <path d="M8.8 12.2l2.2 2.2 4.4-4.6" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="title-stack">
+            <h1>HireShield AI — Recruitment Investigation Dossier</h1>
+          </div>
+        </div>
+        <p id="reportMeta" class="report-meta">Loading saved scan...</p>
+      </div>
+      <div id="headerActions" class="header-right">
+        <span id="reportModeBadge" class="badge badge-primary">Offline</span>
+        <button id="printReportBtn" type="button" class="btn btn-secondary btn-sm">Print / PDF</button>
+        <button id="exportJsonBtn" type="button" class="btn btn-primary btn-sm">Export JSON</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Empty State -->
+      <section id="emptyReportState" class="glass-sheet empty-report hidden">
+        <h2>No Scan Report Found</h2>
+        <p>Open a job posting or company page, launch the HireShield AI popup, and run a scan before opening the investigation dossier.</p>
+      </section>
+
+      <!-- Main 8-Step Investigative Dossier -->
+      <section id="reportContent" class="report-main hidden" aria-label="Recruitment Investigation Dossier">
+      <!-- Dossier Sheet 1: Investigation Identity + Risk Assessment & Protective Guidance -->
+      <section class="glass-sheet dossier-sheet" aria-labelledby="identityHeading">
+        <div class="band-header">
+          <div>
+            <h2 id="identityHeading">Investigation Target &amp; Identity</h2>
+            <p class="band-subline">Scanned page metadata and extracted employment parameters</p>
+          </div>
+          <div class="badge-group">
+            <span id="pageTypeBadge" class="badge badge-neutral">Page</span>
+            <span id="adapterBadge" class="badge badge-primary">DOM Extractor</span>
+          </div>
+        </div>
+
+        <dl id="overviewMetaGrid" class="overview-grid"></dl>
+
+        <hr class="sheet-divider">
+
+        <div class="verdict-split">
+          <section class="verdict-pane" aria-labelledby="verdictHeading">
+            <div class="band-header band-header--compact">
+              <h2 id="verdictHeading">Overall Recruitment-Risk Assessment</h2>
+              <span id="assessmentBadge" class="badge badge-neutral">Pending</span>
+            </div>
+
+            <div class="risk-score-row">
+              <div class="risk-readout" aria-live="polite">
+                <span id="detailRiskScore" class="score-big">0</span><span class="score-denom"> / 100</span>
+              </div>
+              <div class="score-bar-track" role="progressbar" aria-label="Composite recruitment risk score" aria-valuemin="0" aria-valuemax="100">
+                <div id="detailRiskBar" class="score-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="model-box">
+              <div class="model-row">
+                <span class="model-key">Classification Engine</span>
+                <strong id="detailModelLabel" class="model-val">—</strong>
+              </div>
+              <div class="model-row">
+                <span class="model-key">Classifier Confidence</span>
+                <strong id="detailModelConf" class="model-val">—</strong>
+              </div>
+              <p id="detailModelNote" class="model-note">—</p>
+            </div>
+          </section>
+
+          <section class="recommendations-pane" aria-labelledby="recommendationsHeading">
+            <div class="band-header band-header--compact">
+              <h2 id="recommendationsHeading">Immediate Protective Recommendations</h2>
+            </div>
+            <ul id="recommendationsList" class="recommendations-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- Dossier Sheet 2: Recruitment Red Flags + Company Credibility -->
+      <section class="glass-sheet dossier-sheet" aria-labelledby="redFlagsHeading">
+        <div class="band-header">
+          <div>
+            <h2 id="redFlagsHeading">Recruitment Red Flags &amp; Evidence</h2>
+            <p class="band-subline">Weighted fraud patterns and quoted excerpts captured from the listing</p>
+          </div>
+          <span id="redFlagsBadge" class="badge badge-neutral">0 Found</span>
+        </div>
+        <div id="redFlagsContainer" class="signal-list"></div>
+
+        <hr class="sheet-divider">
+
+        <div class="band-header">
+          <div>
+            <h2 id="credibilityHeading">Company Credibility</h2>
+            <p class="band-subline">Domain alignment, application routing, and employer contact verification cues</p>
+          </div>
+          <span id="credibilityBadge" class="badge badge-neutral">Checked</span>
+        </div>
+
+        <dl id="credibilityDomainInfo" class="domain-info-strip"></dl>
+        <div id="credibilitySignalsContainer" class="signal-list"></div>
+        <div id="credibilityDisclaimer" class="disclaimer-callout"></div>
+      </section>
+
+      <!-- Dossier Sheet 3: Website Authenticity Clues (Explicitly Separated Stone Glass) -->
+      <section class="glass-sheet stone-glass dossier-sheet" aria-labelledby="authenticityHeading">
+        <div class="band-header">
+          <div>
+            <h2 id="authenticityHeading">Website Authenticity &amp; Template Clues</h2>
+            <p class="band-subline">Structural frontend artifacts analyzed separately from recruitment fraud</p>
+          </div>
+          <span id="authenticityBadge" class="badge badge-neutral">Indeterminate</span>
+        </div>
+
+        <div id="authenticityDisclaimer" class="disclaimer-callout disclaimer-callout--stone"></div>
+        <p id="authenticitySummary" class="section-summary"></p>
+        <div id="authenticityMeta" class="meta-chip-row"></div>
+        <div id="authenticitySignalsContainer" class="signal-list"></div>
+      </section>
+
+      <!-- Dossier Sheet 4: Technical Details (Expandable) + Methodology & Limitations -->
+      <section class="glass-sheet dossier-sheet" aria-labelledby="technicalHeading">
+        <details class="tech-details">
+          <summary id="technicalHeading" class="tech-summary">
+            <span class="tech-summary-title">
+              <strong>Technical &amp; Contextual Details</strong>
+              <span class="band-subline">Inspect raw extracted text fields captured from the DOM</span>
+            </span>
+            <span class="badge badge-neutral">
+              <span class="label-collapsed">Expand Evidence</span>
+              <span class="label-expanded">Collapse Evidence</span>
+            </span>
+          </summary>
+
+          <div class="extracted-blocks">
+            <div class="extracted-block">
+              <h3>Extracted Description</h3>
+              <pre id="extractedDescription" class="extracted-pre"></pre>
+            </div>
+            <div class="extracted-block">
+              <h3>Requirements</h3>
+              <pre id="extractedRequirements" class="extracted-pre"></pre>
+            </div>
+            <div class="extracted-block">
+              <h3>Responsibilities</h3>
+              <pre id="extractedResponsibilities" class="extracted-pre"></pre>
+            </div>
+          </div>
+        </details>
+
+        <hr class="sheet-divider">
+
+        <div class="methodology-grid" aria-labelledby="methodologyHeading">
+          <div>
+            <h2 id="methodologyHeading">Methodology &amp; Score Interpretation</h2>
+            <p class="methodology-copy">
+              HireShield AI combines deterministic rule-based text extraction with an optional local DistilBERT model or offline keyword heuristic to surface recruitment risk indicators directly in your browser.
+            </p>
+            <ul class="limitations-list">
+              <li>Scores measure risk language and channel patterns; they do not verify legal incorporation or employer legitimacy.</li>
+              <li>Missing salary, company name, or domain details indicate incomplete page extraction rather than proof of fraud.</li>
+              <li>Website authenticity clues detect builder templates and placeholder assets independently from job-scam risk.</li>
+            </ul>
+          </div>
+
+          <dl class="rubric-table" aria-label="Composite risk score thresholds">
+            <div class="rubric-row">
+              <dt><span class="badge badge-low">0–24 Low</span></dt>
+              <dd>Minimal fraud cues found; routine employer verification still advised.</dd>
+            </div>
+            <div class="rubric-row">
+              <dt><span class="badge badge-moderate">25–49 Moderate</span></dt>
+              <dd>Notable caution signals or unverified identity channels require manual checks.</dd>
+            </div>
+            <div class="rubric-row">
+              <dt><span class="badge badge-high">50–74 High</span></dt>
+              <dd>Multiple scam indicators present; withhold documents and payments.</dd>
+            </div>
+            <div class="rubric-row">
+              <dt><span class="badge badge-critical">75–100 Critical</span></dt>
+              <dd>Severe fraud indicators detected across listing language or payout requests.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="results.js"></script>
+</body>
+</html>
